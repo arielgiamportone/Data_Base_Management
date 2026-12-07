@@ -1,25 +1,86 @@
-# Administración de Base de Datos
-## Interconexión de SQL con Python mediante Visual Studio Code
+<p align="center"><img src="assets/banner.webp" alt="Connecting MySQL to Python" width="100%"></p>
 
-**Giamportone, Ariel Luján.**
+<p align="center"><img src="https://img.shields.io/badge/-Learning%20project%202023-0b1120?style=flat-square" alt="Learning project 2023"> <img src="https://img.shields.io/badge/license-GPL--3.0-22d3ee?style=flat-square&labelColor=0b1120" alt="License"></p>
+<p align="center"><a href="#english">English</a> · <a href="#español">Español</a></p>
 
-**UPGRADE HUB-Madrid,España. 2023**
+## English
 
--Resumen
-Los **administradores de bases de datos** desempeñan un papel crucial en la **gestión, seguridad y eficacia** de las bases de datos empresariales. Su trabajo va desde la gestión técnica y mantenimiento hasta el soporte a usuarios y la conformidad con las leyes de privacidad de datos, siendo esenciales para el funcionamiento adecuado de los sistemas de información en diversas organizaciones.
-Conocer las tecnologías para **intercomunicar las bases de datos** con los entornos para su **procesamiento y análisis** suele ser una tarea compartida por varios profesionales, en este caso los analistas de datos perfeccionan las técnias para el preprocesamiento y posterior análisis. En la actualidad la conexión de bases de datos con entornos como Visual Studio Code y el procesamiento con lenguajes como **Python** se han vuelto rutinarios y para los analistas de datos resulta estimulante comprender este proceso.
+# Connecting MySQL to Python
 
--Summary
-**Database administrators** play a pivotal role in **managing, securing, and ensuring the effectiveness** of enterprise databases. Their responsibilities span technical management, maintenance, user support, and compliance with data privacy laws, making them essential for the proper functioning of information systems across diverse organizations.
-Understanding technologies to **interconnect databases** with environments for **processing and analysis** is often a shared task among various professionals. In this context, data analysts refine techniques for preprocessing and subsequent analysis. Currently, linking databases with environments such as Visual Studio Code and processing using languages like **Python** has become routine. For data analysts, comprehending this process is not only stimulating but also crucial for leveraging these tools effectively.
+> **Learning project (2023, UpgradeHub Madrid).** Kept as a record of how I learned. It is not maintained; see my [current work](https://arielgiamportone.github.io/en/).
 
--Conclusiones
-Sobre el rol de los que se desempeñan vinculados al diseño, montaje, mantenimiento y administración de las bases de datos es destacable comprender lo siguiente: 
-**Responsabilidades y roles de los administradores de bases de datos:** Los administradores de bases de datos son responsables de gestionar, mantener y asegurar la integridad de las bases de datos informáticas. Se ocupan de reorganizar y optimizar las bases de datos para mejorar su rendimiento y facilitar su uso.
-**Importancia y aplicaciones empresariales:** Las bases de datos son esenciales para las empresas, utilizadas en sectores como minoristas, entidades benéficas, servicios de salud y policiales. Estas bases de datos permiten a las organizaciones mantener grandes cantidades de datos estructurados para tomar decisiones informadas y ofrecer servicios eficientes.
-**Privacidad y seguridad de datos:** Los administradores de bases de datos son responsables de garantizar la seguridad y la privacidad de los datos. Deben cumplir con las leyes de protección de datos y asegurar que solo personas autorizadas tengan acceso a la información sensible.
-**Apoyo a usuarios y mantenimiento de sistemas:** Los administradores de bases de datos trabajan en estrecha colaboración con los usuarios, ofreciendo asistencia para la búsqueda de información específica y creando informes útiles. Además, están involucrados en el diseño, proyección y mantenimiento de bases de datos, así como en la gestión de problemas técnicos y la planificación de actualizaciones.
-**Herramientas y tecnologías:** Utilizan una variedad de herramientas y técnicas, incluyendo lenguajes de programación y software especializado, para ejecutar y administrar comandos de bases de datos. Además, están al día con las actualizaciones y mejoras en tecnologías de bases de datos.
+A short notebook on connecting to a MySQL database from Python in Visual Studio Code. It opens a connection with mysql-connector, runs queries with a cursor, loads the results into pandas and lists the database tables. The README discusses the role of database administrators.
 
-- Agradecimientos
-A Andrés Mateo Piñol y Demetrio Esteban Alférez por su paciencia, aporte de datos y técnicas de análisis y el acompañamiento continuo en la formación.
+### What it does
+
+- Connection with mysql.connector, error handling and closing
+- Queries with a cursor and fetchall()
+- pandas.read_sql into a DataFrame and export to CSV
+- Inspection of INFORMATION_SCHEMA.TABLES and SHOW TABLES
+
+### Results
+
+- Connection test printed 'Todo Correcto 5.7.39-42-log'
+- Sample fast-food schema with tables such as EMPLEADO, PEDIDO, PRODUCTO, REPARTIDOR
+
+### Data
+
+Course MySQL database (fast-food example, not included)
+
+### Stack
+
+`mysql-connector-python` · `pandas`
+
+### Run it
+
+```bash
+pip install mysql-connector-python pandas
+jupyter notebook SQL_on_python.ipynb
+```
+
+### Notes and limitations
+
+Needs access to a MySQL server; credentials in the notebook are placeholders. pandas warns that read_sql expects an SQLAlchemy connection.
+
+## Español
+
+# Conexión de MySQL con Python
+
+> **Proyecto de aprendizaje (2023, UpgradeHub Madrid).** Lo conservo como registro de cómo aprendí. No se mantiene; mi [trabajo actual](https://arielgiamportone.github.io/) está en el portfolio.
+
+Cuaderno breve sobre cómo conectarse a una base de datos MySQL desde Python en Visual Studio Code. Abre una conexión con mysql-connector, lanza consultas con un cursor, carga los resultados en pandas y lista las tablas de la base de datos. El README comenta el papel de los administradores de bases de datos.
+
+### Qué hace
+
+- Conexión con mysql.connector, gestión de errores y cierre
+- Consultas con cursor y fetchall()
+- pandas.read_sql a un DataFrame y exportación a CSV
+- Consulta de INFORMATION_SCHEMA.TABLES y SHOW TABLES
+
+### Resultados
+
+- La prueba de conexión imprimió «Todo Correcto 5.7.39-42-log»
+- Esquema de ejemplo de comida rápida con tablas como EMPLEADO, PEDIDO, PRODUCTO, REPARTIDOR
+
+### Datos
+
+Base de datos MySQL del curso (ejemplo de comida rápida, no incluida)
+
+### Tecnologías
+
+`mysql-connector-python` · `pandas`
+
+### Cómo ejecutarlo
+
+```bash
+pip install mysql-connector-python pandas
+jupyter notebook SQL_on_python.ipynb
+```
+
+### Notas y limitaciones
+
+Necesita acceso a un servidor MySQL; las credenciales del cuaderno son marcadores. pandas avisa de que read_sql espera una conexión de SQLAlchemy.
+
+---
+
+<p align="center"><sub>Ariel Luján Giamportone · <a href="https://arielgiamportone.github.io">arielgiamportone.github.io</a> · GPL-3.0</sub></p>
